@@ -18,6 +18,7 @@ import 'dart:io';
 
 class Constants {
   static const String no_h = 'assets/images/h_long.jpg';
+  // 运行时由 main() 从 PackageInfo（即 pubspec 的 version）覆盖；字面量只是读取失败时的兜底
   static String tagName = "0.9.115";
   // GitHub 仓库（owner/repo），应用内更新检查和更新页都查它的 releases/latest
   static const String releaseRepo = "Sleepy-Laffey/PixEzX";

@@ -24,6 +24,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:pixez/constants.dart';
 import 'package:pixez/er/app_container.dart';
 import 'package:pixez/er/illust_cacher.dart';
@@ -52,6 +53,10 @@ main(List<String> args) async {
   await Rhttp.init();
   await MmapCache.init();
   WidgetsFlutterBinding.ensureInitialized();
+  // 版本号唯一来源是 pubspec.yaml 的 version，这里读一次给关于页和更新检查用
+  try {
+    Constants.tagName = (await PackageInfo.fromPlatform()).version;
+  } catch (_) {}
 
   if (Platform.isWindows || Platform.isLinux) {
     // sqflite ffi init
