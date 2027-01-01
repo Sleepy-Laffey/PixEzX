@@ -90,6 +90,7 @@ abstract class UserSettingState with _$UserSettingState {
     @Default(16.0) double novelFontsize,
     @Default(Locale('en', 'US')) Locale locale,
     @Default(TextStyle()) TextStyle novelTextStyle,
+    @Default(true) bool novelPromoFilter,
     @Default(2) int maxRunningTask,
     @Default(false) bool nsfwMask,
     @Default(false) bool saveAfterStar,
@@ -172,6 +173,7 @@ class UserSetting extends _$UserSetting {
   static const String THEME_MODE_KEY = "theme_mode";
   static const String SAVE_MODE_KEY = "save_mode";
   static const String NOVEL_FONT_SIZE_KEY = "novel_font_size";
+  static const String NOVEL_PROMO_FILTER_KEY = "novel_promo_filter";
   static const String IS_RETURN_AGAIN_TO_EXIT_KEY = "return_again_to_exit";
   static const String IS_CLEAR_OLD_FORMAT_FILE_KEY = "is_clear_old_format_file";
   static const String IS_FOLLOW_AFTER_STAR = "is_follow_after_star";
@@ -375,6 +377,11 @@ class UserSetting extends _$UserSetting {
       novelFontsize: v,
       novelTextStyle: state.novelTextStyle.copyWith(fontSize: v),
     );
+  }
+
+  Future<void> setNovelPromoFilter(bool value) async {
+    await prefs.setBool(NOVEL_PROMO_FILTER_KEY, value);
+    state = state.copyWith(novelPromoFilter: value);
   }
 
   Future<void> setSwipeChangeArtwork(bool v) async {
@@ -604,6 +611,7 @@ class UserSetting extends _$UserSetting {
       saveAfterStar: prefs.getBool(SAVE_AFTER_STAR) ?? false,
       starAfterSave: prefs.getBool(STAR_AFTER_SAVE) ?? false,
       novelFontsize: prefs.getDouble(NOVEL_FONT_SIZE_KEY) ?? 16.0,
+      novelPromoFilter: prefs.getBool(NOVEL_PROMO_FILTER_KEY) ?? true,
       saveMode: saveMode,
       saveEffect: prefs.getInt(SAVE_EFFECT_KEY) ?? 0,
       saveEffectEnable: prefs.getBool(SAVE_EFFECT_ENABLE_KEY) ?? false,

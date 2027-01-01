@@ -25,8 +25,10 @@ import 'package:pixez/models/novel_recom_response.dart';
 import 'package:pixez/network/api_client.dart';
 import 'package:pixez/page/novel/component/novel_bookmark_button.dart';
 import 'package:pixez/page/novel/component/novel_lighting_store.dart';
+import 'package:pixez/page/novel/filter/novel_filter.dart';
 import 'package:pixez/page/novel/viewer/novel_viewer.dart';
 import 'package:pixez/store/mute_store.dart';
+import 'package:pixez/store/user_setting.dart';
 import 'package:pixez/utils/haptic_util.dart';
 import 'package:pixez/page/novel/user/novel_users_page.dart';
 
@@ -117,7 +119,9 @@ class _NovelRecomPageState extends ConsumerState<NovelRecomPage>
 
   SliverList _buildSliverList(NovelLightingState state) {
     ref.watch(muteStoreProvider);
-    final novels = state.novels
+    ref.watch(userSettingProvider.select((s) => s.novelPromoFilter));
+    final novels = NovelFilter.instance
+        .screenNovels(state.novels)
         .where((element) => !element.hateByUser())
         .toList();
     return SliverList(

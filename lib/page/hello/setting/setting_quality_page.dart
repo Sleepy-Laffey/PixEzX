@@ -408,6 +408,17 @@ class _SettingQualityPageState extends ConsumerState<SettingQualityPage>
                 ref.read(userSettingProvider.notifier).setFeedAIBadge(value);
               },
             ),
+            SwitchListTile(
+              value: userSetting.novelPromoFilter,
+              title: Text(I18n.of(context).novel_promo_filter),
+              subtitle: Text(I18n.of(context).novel_promo_filter_desc),
+              onChanged: (value) {
+                HapticUtil.light();
+                ref
+                    .read(userSettingProvider.notifier)
+                    .setNovelPromoFilter(value);
+              },
+            ),
             if (!Constants.isGooglePlay && !Platform.isIOS)
               SwitchListTile(
                 value:

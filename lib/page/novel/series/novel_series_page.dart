@@ -10,9 +10,11 @@ import 'package:pixez/models/novel_recom_response.dart';
 import 'package:pixez/models/novel_series_detail.dart';
 import 'package:pixez/network/api_client.dart';
 import 'package:pixez/page/novel/component/novel_bookmark_button.dart';
+import 'package:pixez/page/novel/filter/novel_filter.dart';
 import 'package:pixez/page/novel/new/novel_watch_list_notifier.dart';
 import 'package:pixez/page/novel/user/novel_users_page.dart';
 import 'package:pixez/page/novel/viewer/novel_viewer.dart';
+import 'package:pixez/store/user_setting.dart';
 import 'package:share_plus/share_plus.dart';
 
 final novelSeriesProvider =
@@ -121,7 +123,11 @@ class NovelSeriesPage extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final data = ref.watch(novelSeriesProvider);
+    ref.watch(userSettingProvider.select((s) => s.novelPromoFilter));
     final refreshState = useState(0);
+    final visibleNovels = data == null
+        ? const <Novel>[]
+        : NovelFilter.instance.screenNovels(data.novels);
     return Scaffold(
       appBar: AppBar(
         title: Row(
@@ -287,9 +293,9 @@ class NovelSeriesPage extends HookConsumerWidget {
                     ),
                     SliverList(
                       delegate: SliverChildBuilderDelegate((context, index) {
-                        final novel = data.novels[index];
+                        final novel = visibleNovels[index];
                         return _buildItem(context, novel, index, refreshState);
-                      }, childCount: data.novels.length),
+                      }, childCount: visibleNovels.length),
                     ),
                   ],
                 ),

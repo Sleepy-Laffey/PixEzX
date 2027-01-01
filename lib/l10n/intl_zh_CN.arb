@@ -311,6 +311,24 @@
   "feed_preview_quality": "列表预览画质",
   "clean_history": "清除历史记录?",
   "novel": "小说",
+  "novel_promo_filter": "小说引流过滤",
+  "novel_promo_filter_desc": "在小说列表中隐藏 AI 代写、引流传送门类作品",
+  "novel_filter_muted_authors": "小说引流过滤静音的作者",
+  "novel_filter_muted_authors_hint": "连续命中引流规则的作者会被自动静音，点按可解除",
+  "unmute": "解除静音",
+  "unmuted": "已解除静音",
+  "unmute_all": "全部解除",
+  "unmute_all_confirm": "解除全部作者的静音？",
+  "unmute_author_confirm": "解除对 {name} 的静音？其引流作品仍会被规则隐藏。",
+  "@unmute_author_confirm": {
+    "description": "Confirmation shown before lifting a novel filter author mute",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Bob"
+      }
+    }
+  },
   "bulletin_board": "告示板",
   "hide": "隐藏",
   "reveal": "显示",

@@ -24,10 +24,12 @@ import 'package:pixez/lighting/lighting_store.dart';
 import 'package:pixez/models/novel_recom_response.dart';
 import 'package:pixez/page/novel/component/novel_bookmark_button.dart';
 import 'package:pixez/page/novel/component/novel_lighting_store.dart';
+import 'package:pixez/page/novel/filter/novel_filter.dart';
 import 'package:pixez/page/novel/user/novel_users_page.dart';
 import 'package:pixez/page/novel/viewer/novel_viewer.dart';
 import 'package:pixez/exts.dart';
 import 'package:pixez/store/mute_store.dart';
+import 'package:pixez/store/user_setting.dart';
 
 class NovelLightingList extends ConsumerStatefulWidget {
   final FutureGet futureGet;
@@ -78,6 +80,7 @@ class _NovelLightingListState extends ConsumerState<NovelLightingList> {
 
   Widget _buildBody(BuildContext context, NovelLightingState state) {
     ref.watch(muteStoreProvider);
+    ref.watch(userSettingProvider.select((s) => s.novelPromoFilter));
     if (state.errorMessage != null) {
       return Container(
         child: Column(
@@ -110,7 +113,8 @@ class _NovelLightingListState extends ConsumerState<NovelLightingList> {
   }
 
   ListView _buildListBody(BuildContext context, NovelLightingState state) {
-    final novels = state.novels
+    final novels = NovelFilter.instance
+        .screenNovels(state.novels)
         .where((element) => !element.hateByUser())
         .toList();
     return ListView.builder(
