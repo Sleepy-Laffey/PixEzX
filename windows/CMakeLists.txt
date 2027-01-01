@@ -4,7 +4,7 @@ project(pixez LANGUAGES CXX)
 
 # The name of the executable created for the application. Change this to change
 # the on-disk name of your application.
-set(BINARY_NAME "pixez")
+set(BINARY_NAME "pixezx")
 
 message("")
 message("______ _______   __ _____ ______")
@@ -126,4 +126,4 @@ install(FILES "${AOT_LIBRARY}" DESTINATION "${INSTALL_BUNDLE_DATA_DIR}"
   CONFIGURATIONS Profile;Release
   COMPONENT Runtime)
 
-target_link_libraries(pixez PRIVATE windowsapp.lib)
+target_link_libraries(${BINARY_NAME} PRIVATE windowsapp.lib)

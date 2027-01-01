@@ -131,7 +131,7 @@ Widget buildFluentUI(BuildContext context, UserSettingState userSetting) {
                 );
               },
             ),
-            title: 'PixEz',
+            title: 'PixEzX',
             builder: (context, child) {
               child = botToastBuilder(context, child);
               return Directionality(

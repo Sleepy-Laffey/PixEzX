@@ -1,10 +1,10 @@
 [Desktop Entry]
-Name=PixEz
+Name=PixEzX
 Comment=Pixiv third-party client written in Flutter
-Exec=pixez %U
-Icon=pixez
+Exec=pixezx %U
+Icon=pixezx
 Type=Application
 Categories=Network;Graphics;
 MimeType=x-scheme-handler/pixiv;
 Terminal=false
-StartupWMClass=com.perol.pixez
+StartupWMClass=com.laffey.pixezx

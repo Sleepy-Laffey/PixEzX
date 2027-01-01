@@ -64,7 +64,7 @@ class _FluentHelloPageState extends ConsumerState<FluentHelloPage> {
     // Pixiv UWP 样式
     return NavigationFramework(
       initIndex: initIndex,
-      defaultTitle: const Text('PixEz'),
+      defaultTitle: const Text('PixEzX'),
       displayMode: isTop ? PaneDisplayMode.top : PaneDisplayMode.auto,
       header: isTop ? null : _buildHeader(account != null),
       autoSuggestBox: PixEzSearchBox(),
@@ -213,7 +213,7 @@ class _FluentHelloPageState extends ConsumerState<FluentHelloPage> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            'PixEz',
+                            'PixEzX',
                             style: FluentTheme.of(context).typography.title,
                           ),
                           Text(

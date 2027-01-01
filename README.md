@@ -28,7 +28,7 @@
 | 上游 | [Notsfsssf/pixez-flutter](https://github.com/Notsfsssf/pixez-flutter)（作者 Perol_Notsfsssf） |
 | 基线 | 上游 `master` @ `869b185b`（Riverpod 3 迁移、Flutter 3.50 之后） |
 | 许可 | 与上游一致，**GPL-3.0** |
-| 关系 | 独立分支，定期从上游合并更新；过滤功能完全隔离在 `lib/page/novel/filter/`，不侵入插画侧任何代码 |
+| 关系 | 独立分支，定期从上游合并更新；独立包名 `com.laffey.pixezx`，可与上游共存；过滤功能完全隔离在 `lib/page/novel/filter/`，不侵入插画侧任何代码 |
 
 ## 使用
 
@@ -36,8 +36,7 @@
 
 - **开关**：设置 → 设置 → “小说引流过滤”
 - **静音管理**：设置 → 屏蔽设置 → 底部“小说引流过滤静音的作者”
-- debug 构建的包名带 `.debug` 后缀，可以和正式版 PixEz 共存；
-  release 构建目前沿用上游包名，独立分发前需要改掉（见路线图）
+- 包名 `com.laffey.pixezx`（debug 构建为 `com.laffey.pixezx.debug`），可以和正式版 PixEz 装在同一台设备上
 
 ## 已知限制
 
@@ -81,7 +80,7 @@ flutter test
 
 - [x] 小说引流过滤引擎 + 列表接入
 - [x] 作者自动静音 + 管理 UI
-- [ ] 独立包名与应用显示名（release 构建目前沿用上游包名，无法与正式版共存）
+- [x] 独立包名与应用显示名（`com.laffey.pixezx` / PixEzX）
 - [ ] 小说搜索“作品语言”筛选（pixiv 官方功能，网页端参数 `work_lang`，App 端参数待真机验证）
 - [ ] 规则表远程热更新（可选）
 - [ ] 桌面端 Fluent 原生小说页

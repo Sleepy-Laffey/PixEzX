@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.perol" "\0"
-            VALUE "FileDescription", "pixez" "\0"
+            VALUE "CompanyName", "laffey" "\0"
+            VALUE "FileDescription", "PixEzX" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "pixez" "\0"
+            VALUE "InternalName", "pixezx" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2023 com.perol. All rights reserved." "\0"
-            VALUE "OriginalFilename", "pixez.exe" "\0"
-            VALUE "ProductName", "pixez" "\0"
+            VALUE "OriginalFilename", "pixezx.exe" "\0"
+            VALUE "ProductName", "PixEzX" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

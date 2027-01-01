@@ -8,7 +8,7 @@ using namespace std;
 using namespace flutter;
 using namespace winrt;
 
-LPCTSTR SingleInstance::name = TEXT("pixez");
+LPCTSTR SingleInstance::name = TEXT("pixezx");
 LPCTSTR SingleInstance::pipePrefix = TEXT("\\\\.\\pipe\\");
 
 void SingleInstance::Initialize(BinaryMessenger *messenger, const StandardMethodCodec *codec)

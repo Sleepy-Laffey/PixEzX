@@ -23,8 +23,8 @@
 		<dict>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
-			<key>CFBundleURLName</key>
-			<string>com.perol.pixezFlutter</string>
+		<key>CFBundleURLName</key>
+		<string>com.laffey.pixezx</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>pixiv</string>

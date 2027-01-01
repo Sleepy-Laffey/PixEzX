@@ -4,10 +4,10 @@ project(runner LANGUAGES CXX)
 
 # The name of the executable created for the application. Change this to change
 # the on-disk name of your application.
-set(BINARY_NAME "pixez")
+set(BINARY_NAME "pixezx")
 # The unique GTK application identifier for this application. See:
 # https://wiki.gnome.org/HowDoI/ChooseApplicationID
-set(APPLICATION_ID "com.perol.pixez")
+set(APPLICATION_ID "com.laffey.pixezx")
 
 message("")
 message("______ _______   __ _____ ______")

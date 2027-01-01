@@ -194,7 +194,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
               );
             },
           ),
-          title: 'PixEz',
+          title: 'PixEzX',
           builder: (context, child) {
             if (Platform.isIOS) child = _buildMaskBuilder(context, child);
             child = botToastBuilder(context, child);

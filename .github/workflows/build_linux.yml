@@ -75,10 +75,10 @@ jobs:
         run: |
           mkdir -p AppDir
           cp -r build/linux/x64/release/bundle/* AppDir/
-          cp linux/packaging/com.perol.pixez.desktop AppDir/com.perol.pixez.desktop
+          cp linux/packaging/com.laffey.pixezx.desktop AppDir/com.laffey.pixezx.desktop
           cp linux/packaging/AppRun AppDir/AppRun
-          chmod +x AppDir/AppRun AppDir/com.perol.pixez.desktop
-          cp assets/images/icon.png AppDir/pixez.png
+          chmod +x AppDir/AppRun AppDir/com.laffey.pixezx.desktop
+          cp assets/images/icon.png AppDir/pixezx.png
           cp assets/images/icon.png AppDir/.DirIcon
 
           curl -fsSL --retry 3 https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage -o appimagetool

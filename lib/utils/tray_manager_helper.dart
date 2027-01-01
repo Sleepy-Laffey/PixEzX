@@ -61,7 +61,7 @@ class TrayManagerHelper with WindowListener {
       if (image != null) {
         _trayIcon!.icon = image;
       }
-      _trayIcon!.setTooltip('PixEz');
+      _trayIcon!.setTooltip('PixEzX');
       _trayIcon!.setContextMenuTrigger(ContextMenuTrigger.rightClicked);
 
       // 创建上下文菜单

@@ -161,16 +161,16 @@ flutter:
   generate: true
 
 msix_config:
-  display_name: Pixez
+  display_name: PixEzX
   publisher_display_name: Perol_Notsfsssf
-  identity_name: com.perol.pixez
+  identity_name: com.laffey.pixezx
   logo_path: .\windows\runner\resources\ic_launcher-msstore.png
   trim_logo: false
   capabilities: internetClient, picturesLibrary
   languages: en-us, es-es, ja-jp, ko-kr, ru-ru, tr-tr, zh-cn, zh-tw
   protocol_activation: pixiv, pixez
   app_uri_handler_hosts: i.pximg.net, pixiv.me, pixivision.net
-  execution_alias: pixez
+  execution_alias: pixezx
   install_certificate: false
   store: false
   publisher: CN=Notsfsssf, C=CN
