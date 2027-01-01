@@ -26,6 +26,7 @@ import 'package:pixez/models/ban_tag.dart';
 import 'package:pixez/models/ban_user_id.dart';
 import 'package:pixez/models/show_ai_response.dart';
 import 'package:pixez/network/api_client.dart';
+import 'package:pixez/page/novel/filter/novel_filter.dart';
 import 'package:pixez/page/shield/user_show_ai_setting.dart';
 import 'package:pixez/store/mute_store.dart';
 import 'package:pixez/utils/haptic_util.dart';
@@ -146,6 +147,11 @@ class _ShieldPageState extends ConsumerState<ShieldPage> {
                   )
                   .toList(),
             ),
+            ValueListenableBuilder<int>(
+              valueListenable: NovelFilter.instance.changes,
+              builder: (context, value, child) =>
+                  _buildNovelMutedAuthorsSection(context),
+            ),
             Container(height: MediaQuery.of(context).padding.bottom + 20),
           ],
         ),
@@ -157,6 +163,7 @@ class _ShieldPageState extends ConsumerState<ShieldPage> {
     BuildContext context, {
     required String title,
     required IconData icon,
+    String? subtitle,
     required List<Widget> children,
     VoidCallback? onAdd,
   }) {
@@ -168,6 +175,7 @@ class _ShieldPageState extends ConsumerState<ShieldPage> {
           ListTile(
             leading: Icon(icon),
             title: Text(title),
+            subtitle: subtitle == null ? null : Text(subtitle),
             trailing: onAdd == null
                 ? null
                 : IconButton(onPressed: onAdd, icon: Icon(Icons.add)),
@@ -182,6 +190,88 @@ class _ShieldPageState extends ConsumerState<ShieldPage> {
         ],
       ),
     );
+  }
+
+  /// Authors the novel promo filter muted on its own. Lives in the mute
+  /// settings so the user can see who is hidden and undo it.
+  Widget _buildNovelMutedAuthorsSection(BuildContext context) {
+    final muted = NovelFilter.instance.mutedAuthors;
+    final i18n = I18n.of(context);
+    return _buildBanSection(
+      context,
+      title: i18n.novel_filter_muted_authors,
+      icon: Icons.shield_outlined,
+      subtitle: i18n.novel_filter_muted_authors_hint,
+      children: [
+        for (final m in muted)
+          ActionChip(
+            avatar: const Icon(Icons.person_off_outlined, size: 18),
+            onPressed: () => _unmuteNovelAuthor(context, m),
+            label: Text(m.name.isNotEmpty ? m.name : m.uid),
+          ),
+        if (muted.length > 1)
+          ActionChip(
+            onPressed: () => _unmuteAllNovelAuthors(context),
+            label: Text(i18n.unmute_all),
+          ),
+      ],
+    );
+  }
+
+  Future<bool> _confirm(
+    BuildContext context, {
+    required String title,
+    required String content,
+  }) async {
+    final result = await showDialog<String>(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Text(title),
+          content: Text(content),
+          actions: <Widget>[
+            TextButton(
+              child: Text(I18n.of(context).cancel),
+              onPressed: () => Navigator.pop(context),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(context, "OK"),
+              child: Text(I18n.of(context).ok),
+            ),
+          ],
+        );
+      },
+    );
+    return result == "OK";
+  }
+
+  Future _unmuteNovelAuthor(BuildContext context, MutedAuthor author) async {
+    HapticUtil.light();
+    final i18n = I18n.of(context);
+    final name = author.name.isNotEmpty ? author.name : author.uid;
+    if (!context.mounted) return;
+    if (await _confirm(
+      context,
+      title: i18n.unmute,
+      content: i18n.unmute_author_confirm(name),
+    )) {
+      NovelFilter.instance.unmute(author.uid);
+      BotToast.showText(text: i18n.unmuted);
+    }
+  }
+
+  Future _unmuteAllNovelAuthors(BuildContext context) async {
+    HapticUtil.light();
+    final i18n = I18n.of(context);
+    if (!context.mounted) return;
+    if (await _confirm(
+      context,
+      title: i18n.unmute_all,
+      content: i18n.unmute_all_confirm,
+    )) {
+      NovelFilter.instance.clearMuted();
+      BotToast.showText(text: i18n.unmuted);
+    }
   }
 
   Future deleteTag(BuildContext context, BanTagPersist f) async {
