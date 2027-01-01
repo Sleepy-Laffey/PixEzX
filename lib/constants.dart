@@ -19,6 +19,8 @@ import 'dart:io';
 class Constants {
   static const String no_h = 'assets/images/h_long.jpg';
   static String tagName = "0.9.115";
+  // GitHub 仓库（owner/repo），应用内更新检查和更新页都查它的 releases/latest
+  static const String releaseRepo = "Sleepy-Laffey/PixEzX";
   static const isGooglePlay = bool.fromEnvironment(
     "IS_GOOGLEPLAY",
     defaultValue: false,
