@@ -8,18 +8,15 @@
 
 名称里的 **X** 是 eXtended：功能是原项目的超集，上游的一切保持不变，只是多了过滤。
 
-> 🎵 Mili - In Hell We Live, Lament 🎵
+
 
 ## 为什么要有这个分支
 
 2025 年底以来，pixiv 小说区的推荐流被成批注册的小号刷屏：
 同一批账号连发几十篇 AI 生成的色情标题党小说，简介里塞 `tinyurl.com` 之类的短链，
 把读者引到站外。它们发稿频率极高、标题极端同质化，正常作者的作品被彻底淹没。
-
-在一次真机抽样中（新账号的推荐流，加载 150 篇），**122 篇被过滤，其中绝大部分来自同 3 个账号，占 81%**。
-
-原项目的屏蔽功能是“用户手动拉黑标签 / 用户”，对这种打法没有还手之力——
-你拉黑一个小号，它明天换一个。PixEzX 用的是另一条路：**按引流稿本身的内容特征进行判断和过滤**。
+<br>
+所以就有了这个分支，使用更加激进的过滤方案来尽可能的改善这个问题。当然值得注意到的是，这大概率会是一个漫长的对抗过程。
 
 ## 和上游的关系
 
@@ -43,7 +40,7 @@
 - 这是**启发式**过滤，不可能零误伤。目前真机上命中的 82 篇**全部含短链**，其中 68 篇同时含 AI 代写声明，
   尚未观察到误伤；但如果发现了，关掉开关或在屏蔽设置里解除即可
 - 文本规则针对的是**中文引流话术**；域名规则与语言无关。日文 / 英文的引流不在覆盖范围内
-- 规则编译在包里，随版本更新；上游脚本更新后需要同步一次规则表
+- 规则编译在包里，随版本更新，没有热更新能力
 - 被解除静音的作者如果继续发引流稿，累计 3 篇新命中后会被再次静音
 
 ## 开发
@@ -79,19 +76,5 @@ flutter test
 ## 致谢与许可
 
 - 上游项目 **PixEz Flutter** 及其全部贡献者——没有它就没有这个分支
-- 过滤规则来自油猴脚本「Pixiv 小说引流过滤器」
 - 本项目沿用 **GPL-3.0**，与上游一致
 
----
-
-### English
-
-**PixEzX** is an enhanced fork of [PixEz Flutter](https://github.com/Notsfsssf/pixez-flutter), a third-party pixiv client.
-The **X** stands for eXtended: everything upstream does stays the same, plus one addition —
-an **active promo filter for the novel section**, ported from the battle-tested userscript
-“Pixiv 小说引流过滤器”. It scores each novel's title, caption, tags and author against
-AI-written declarations, short links, portals and known promo sites (threshold 2; netdisk and
-plain links never count), exempts anything published before 2022-11-30, auto-mutes authors
-with 3+ recent hits, and exposes those mutes under *Settings → Mute settings* so nothing is
-hidden from the user. Novels only; illusts and manga are untouched. Default on, switchable.
-GPL-3.0, same as upstream.
