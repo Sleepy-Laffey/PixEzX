@@ -184,6 +184,7 @@ class _NovelUserWorkPageState extends ConsumerState<NovelUserWorkPage> {
                                 child: Text(
                                   novel.user.name,
                                   maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                   style: Theme.of(context).textTheme.bodySmall!
                                       .copyWith(
                                         color: Theme.of(context)
